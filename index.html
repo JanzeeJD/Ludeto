@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ludeto</title>
+  <meta name="description" content="A collection of quick, lightweight mini games and puzzles.">
+  <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1218" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="src/styles/base.css">
+  <!-- Apply saved theme before first paint to avoid a flash -->
+  <script>try{var t=localStorage.getItem('mg:app:theme');if(t)document.documentElement.dataset.theme=JSON.parse(t)}catch(e){}</script>
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a id="home-link" class="brand" href="#/"><span aria-hidden="true">🎮</span> Ludeto</a>
+    <a id="back-link" class="back" href="#/" hidden aria-label="Back to all games">‹ <span>Games</span></a>
+    <h1 id="page-title" class="topbar-title"></h1>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><p class="loading">Loading…</p></main>
+  <noscript><p style="text-align:center">This site needs JavaScript to run the games.</p></noscript>
+</body>
+</html>

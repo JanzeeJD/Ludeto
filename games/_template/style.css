@@ -1,0 +1,11 @@
+/* Scope every rule under .g-__ID__ so games never clash. */
+.g-__ID__ { --reserve: 200px; }
+
+.g-__ID__ .board {
+  display: grid;
+  place-items: center;
+  width: var(--board-size);
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}

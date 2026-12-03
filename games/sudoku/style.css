@@ -1,0 +1,69 @@
+.g-sudoku { --reserve: 250px; }
+
+.g-sudoku .board {
+  width: var(--board-size);
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  grid-template-rows: repeat(9, 1fr);
+  border: 2px solid var(--line-strong);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface);
+  container-type: inline-size;
+  user-select: none;
+  transition: opacity 0.2s;
+}
+.g-sudoku .board.busy { opacity: 0.4; pointer-events: none; }
+
+.g-sudoku .cell {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--accent);
+  font-size: 6.2cqi;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+}
+.g-sudoku .cell:nth-child(9n) { border-right: 0; }
+.g-sudoku .cell:nth-child(n + 73) { border-bottom: 0; }
+.g-sudoku .cell.br { border-right: 2px solid var(--line-strong); }
+.g-sudoku .cell.bb { border-bottom: 2px solid var(--line-strong); }
+.g-sudoku .cell.given { color: var(--text); font-weight: 650; }
+.g-sudoku .cell.peer { background: var(--surface-2); }
+.g-sudoku .cell.same { background: var(--accent-soft); }
+.g-sudoku .cell.sel { background: color-mix(in srgb, var(--accent) 32%, transparent); }
+.g-sudoku .cell.conflict { color: var(--bad); }
+.g-sudoku .cell.conflict:not(.sel) { background: color-mix(in srgb, var(--bad) 14%, transparent); }
+.g-sudoku .board.done .cell { color: var(--good); }
+
+.g-sudoku .notes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  font-size: 2.5cqi;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.g-sudoku .pad,
+.g-sudoku .actions {
+  display: grid;
+  gap: 6px;
+  width: var(--board-size);
+}
+.g-sudoku .pad { grid-template-columns: repeat(9, 1fr); }
+.g-sudoku .pad .btn { padding: 0; min-height: 46px; font-size: 1.35rem; font-weight: 600; color: var(--accent); }
+.g-sudoku .pad .btn.used-up { visibility: hidden; }
+.g-sudoku .actions { grid-template-columns: repeat(4, 1fr); }
+.g-sudoku .actions .btn { padding: 0 4px; font-size: 0.9rem; }

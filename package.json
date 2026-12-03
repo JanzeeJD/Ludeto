@@ -1,0 +1,15 @@
+{
+  "name": "ludeto",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ludeto: a fast, lightweight collection of browser mini games.",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "dev": "node scripts/serve.js",
+    "new-game": "node scripts/new-game.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
